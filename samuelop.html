@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Football Penalty Game</title>
+<style>
+  body {
+    background: #4CAF50;
+    margin: 0;
+    overflow: hidden;
+    font-family: sans-serif;
+    color: white;
+    text-align: center;
+  }
+  canvas {
+    background: #2E7D32;
+    display: block;
+    margin: 0 auto;
+    border: 3px solid white;
+  }
+  #score {
+    font-size: 20px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<h1>⚽ Penalty Shootout ⚽</h1>
+<canvas id="gameCanvas" width="500" height="300"></canvas>
+<div id="score">Score: 0</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let ball = { x: 250, y: 250, r: 10, dx: 0, dy: 0 };
+let goalie = { x: 200, y: 50, w: 100, h: 20, dx: 3 };
+let score = 0;
+let shotInProgress = false;
+
+function drawBall() {
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  ctx.fillStyle = 'white';
+  ctx.fill();
+  ctx.closePath();
+}
+
+function drawGoalie() {
+  ctx.fillStyle = 'yellow';
+  ctx.fillRect(goalie.x, goalie.y, goalie.w, goalie.h);
+}
+
+function drawGoal() {
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(150, 20, 200, 30);
+}
+
+function resetBall() {
+  ball.x = 250;
+  ball.y = 250;
+  ball.dx = 0;
+  ball.dy = 0;
+  shotInProgress = false;
+}
+
+function update() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawGoal();
+  drawGoalie();
+  drawBall();
+
+  // Move goalie
+  goalie.x += goalie.dx;
+  if (goalie.x <= 150 || goalie.x + goalie.w >= 350) {
+    goalie.dx *= -1;
+  }
+
+  // Move ball
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+
+  // Check goal
+  if (ball.y - ball.r <= 50 && ball.x > 150 && ball.x < 350) {
+    if (ball.x > goalie.x && ball.x < goalie.x + goalie.w) {
+      alert("Saved by the goalie!");
+    } else {
+      score++;
+      document.getElementById('score').innerText = "Score: " + score;
+      alert("GOAL!!!");
+    }
+    resetBall();
+  }
+
+  // Missed shot
+  if (ball.y + ball.r < 0) {
+    alert("Missed!");
+    resetBall();
+  }
+
+  requestAnimationFrame(update);
+}
+
+canvas.addEventListener('click', () => {
+  if (!shotInProgress) {
+    ball.dy = -5;
+    ball.dx = (Math.random() - 0.5) * 4;
+    shotInProgress = true;
+  }
+});
+
+update();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Football Penalty Game</title>
+<style>
+  body {
+    background: #4CAF50;
+    margin: 0;
+    overflow: hidden;
+    font-family: sans-serif;
+    color: white;
+    text-align: center;
+  }
+  canvas {
+    background: #2E7D32;
+    display: block;
+    margin: 0 auto;
+    border: 3px solid white;
+  }
+  #score {
+    font-size: 20px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<h1>⚽ Penalty Shootout ⚽</h1>
+<canvas id="gameCanvas" width="500" height="300"></canvas>
+<div id="score">Score: 0</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let ball = { x: 250, y: 250, r: 10, dx: 0, dy: 0 };
+let goalie = { x: 200, y: 50, w: 100, h: 20, dx: 3 };
+let score = 0;
+let shotInProgress = false;
+
+function drawBall() {
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  ctx.fillStyle = 'white';
+  ctx.fill();
+  ctx.closePath();
+}
+
+function drawGoalie() {
+  ctx.fillStyle = 'yellow';
+  ctx.fillRect(goalie.x, goalie.y, goalie.w, goalie.h);
+}
+
+function drawGoal() {
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(150, 20, 200, 30);
+}
+
+function resetBall() {
+  ball.x = 250;
+  ball.y = 250;
+  ball.dx = 0;
+  ball.dy = 0;
+  shotInProgress = false;
+}
+
+function update() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawGoal();
+  drawGoalie();
+  drawBall();
+
+  // Move goalie
+  goalie.x += goalie.dx;
+  if (goalie.x <= 150 || goalie.x + goalie.w >= 350) {
+    goalie.dx *= -1;
+  }
+
+  // Move ball
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+
+  // Check goal
+  if (ball.y - ball.r <= 50 && ball.x > 150 && ball.x < 350) {
+    if (ball.x > goalie.x && ball.x < goalie.x + goalie.w) {
+      alert("Saved by the goalie!");
+    } else {
+      score++;
+      document.getElementById('score').innerText = "Score: " + score;
+      alert("GOAL!!!");
+    }
+    resetBall();
+  }
+
+  // Missed shot
+  if (ball.y + ball.r < 0) {
+    alert("Missed!");
+    resetBall();
+  }
+
+  requestAnimationFrame(update);
+}
+
+canvas.addEventListener('click', () => {
+  if (!shotInProgress) {
+    ball.dy = -5;
+    ball.dx = (Math.random() - 0.5) * 4;
+    shotInProgress = true;
+  }
+});
+
+update();
+</script>
+</body>
+</html>
